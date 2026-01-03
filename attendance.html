@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#647FBC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Dayflow - HRMS | Attendance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Touch-friendly buttons */
+        button, [type='button'], [type='submit'] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        /* Better form input sizes */
+        input, select, textarea {
+            font-size: 16px;
+        }
+        /* Responsive table container */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFDD6] min-h-screen">
+    <nav class="nav-gradient text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <a href="dashboard.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-xl font-bold">D</span>
+                        </div>
+                        <span class="text-xl md:text-2xl font-bold">Dayflow</span>
+                    </a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <a href="dashboard.html" class="hidden md:flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition backdrop-blur-sm font-medium">
+                    <span>←</span>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="py-4 space-y-3 border-t border-white/20 mt-3">
+                    <a href="dashboard.html" class="block bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition backdrop-blur-sm font-medium">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold text-[#647FBC] mb-6">Attendance</h2>
+        
+        <!-- Check In/Out Card -->
+        <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6 mb-6">
+            <h3 class="text-xl font-semibold text-[#647FBC] mb-4">Today's Attendance</h3>
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1">
+                    <p class="text-sm text-gray-600 mb-2">Check In Time</p>
+                    <p class="text-2xl font-bold text-[#647FBC]" id="checkInTime">--:--</p>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm text-gray-600 mb-2">Check Out Time</p>
+                    <p class="text-2xl font-bold text-[#91ADC8]" id="checkOutTime">--:--</p>
+                </div>
+                <div class="flex gap-4 items-end">
+                    <button id="checkInBtn" onclick="checkIn()" 
+                        class="bg-[#647FBC] text-white px-6 py-3 rounded-lg hover:bg-[#5569a3] transition font-semibold">
+                        Check In
+                    </button>
+                    <button id="checkOutBtn" onclick="checkOut()" 
+                        class="bg-[#91ADC8] text-white px-6 py-3 rounded-lg hover:bg-[#7a9bb3] transition font-semibold" disabled>
+                        Check Out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly View -->
+        <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
+                <h3 class="text-xl font-semibold text-[#647FBC]">Weekly Attendance</h3>
+                <div class="flex gap-2">
+                    <button onclick="changeWeek(-1)" class="px-4 py-2 bg-[#AED6CF] rounded-lg hover:bg-[#91ADC8] transition font-medium">←</button>
+                    <span id="weekRange" class="px-4 py-2 text-sm font-medium flex items-center"></span>
+                    <button onclick="changeWeek(1)" class="px-4 py-2 bg-[#AED6CF] rounded-lg hover:bg-[#91ADC8] transition font-medium">→</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-[#647FBC] text-white">
+                            <th class="px-4 py-3 text-left">Date</th>
+                            <th class="px-4 py-3 text-left">Check In</th>
+                            <th class="px-4 py-3 text-left">Check Out</th>
+                            <th class="px-4 py-3 text-left">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable" class="divide-y">
+                        <!-- Attendance records will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="attendance.js"></script>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            menu.classList.toggle('active');
+            btn.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            
+            if (menu && btn && !menu.contains(event.target) && !btn.contains(event.target)) {
+                menu.classList.remove('active');
+                btn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#647FBC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Dayflow - HRMS | Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Touch-friendly buttons */
+        button, [type='button'], [type='submit'] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        /* Better form input sizes */
+        input, select, textarea {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFDD6] min-h-screen">
+    <nav class="nav-gradient text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <a href="dashboard.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-xl font-bold">D</span>
+                        </div>
+                        <span class="text-xl md:text-2xl font-bold">Dayflow</span>
+                    </a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <a href="dashboard.html" class="hidden md:flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition backdrop-blur-sm font-medium">
+                    <span>←</span>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="py-4 space-y-3 border-t border-white/20 mt-3">
+                    <a href="dashboard.html" class="block bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition backdrop-blur-sm font-medium">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold text-[#647FBC] mb-6">My Payroll</h2>
+        
+        <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8">
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Select Month</label>
+                <input type="month" id="payrollMonth" 
+                    class="px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#647FBC] outline-none">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6">
+                <div class="bg-gradient-to-br from-[#647FBC] to-[#91ADC8] text-white rounded-lg p-4 sm:p-6">
+                    <h3 class="text-lg font-semibold mb-2">Basic Salary</h3>
+                    <p class="text-2xl sm:text-3xl font-bold" id="basicSalary">$0</p>
+                </div>
+                <div class="bg-gradient-to-br from-[#91ADC8] to-[#AED6CF] text-white rounded-lg p-4 sm:p-6">
+                    <h3 class="text-lg font-semibold mb-2">Allowances</h3>
+                    <p class="text-2xl sm:text-3xl font-bold" id="allowances">$0</p>
+                </div>
+                <div class="bg-gradient-to-br from-[#AED6CF] to-[#FAFDD6] text-[#647FBC] rounded-lg p-4 sm:p-6">
+                    <h3 class="text-lg font-semibold mb-2">Deductions</h3>
+                    <p class="text-2xl sm:text-3xl font-bold" id="deductions">$0</p>
+                </div>
+                <div class="bg-gradient-to-br from-[#647FBC] to-[#AED6CF] text-white rounded-lg p-4 sm:p-6">
+                    <h3 class="text-lg font-semibold mb-2">Net Salary</h3>
+                    <p class="text-2xl sm:text-3xl font-bold" id="netSalary">$0</p>
+                </div>
+            </div>
+
+            <div class="border-t pt-6">
+                <h3 class="text-xl font-semibold text-[#647FBC] mb-4">Salary Breakdown</h3>
+                <div class="space-y-3" id="salaryBreakdown">
+                    <!-- Salary breakdown will be inserted here -->
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <button onclick="downloadSalarySlip()" 
+                    class="bg-[#647FBC] text-white px-6 py-2 rounded-lg hover:bg-[#5569a3] transition">
+                    Download Salary Slip
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="payroll.js"></script>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            menu.classList.toggle('active');
+            btn.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            
+            if (menu && btn && !menu.contains(event.target) && !btn.contains(event.target)) {
+                menu.classList.remove('active');
+                btn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+</body>
+</html>

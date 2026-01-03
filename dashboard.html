@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#647FBC">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Dayflow - HRMS | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Touch-friendly buttons */
+        button, [type='button'], [type='submit'] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        /* Better form input sizes */
+        input, select, textarea {
+            font-size: 16px;
+        }
+        /* Card padding improvements */
+        .dashboard-card {
+            padding: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .dashboard-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#FAFDD6] min-h-screen">
+    <!-- Navigation -->
+    <nav class="nav-gradient text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center nav-content">
+                <div class="flex items-center space-x-3 nav-logo-section">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-xl font-bold">D</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl md:text-2xl font-bold">Dayflow</h1>
+                            <span class="text-xs md:text-sm opacity-90 block md:inline" id="userRole"></span>
+                        </div>
+                    </div>
+                    <button id="mobileMenuBtn" class="md:hidden hamburger" onclick="toggleMobileMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                
+                <div id="navUserSection" class="hidden md:flex items-center space-x-4 nav-user-section">
+                    <div class="flex items-center space-x-3">
+                        <div class="user-avatar text-sm" id="userAvatar">U</div>
+                        <span id="userName" class="text-sm font-medium"></span>
+                    </div>
+                    <button onclick="logout()" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition backdrop-blur-sm font-medium">
+                        Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="py-4 space-y-3 border-t border-white/20 mt-3">
+                    <div class="flex items-center space-x-3 px-2">
+                        <div class="user-avatar" id="userAvatarMobile">U</div>
+                        <div>
+                            <div id="userNameMobile" class="font-medium"></div>
+                            <div id="userRoleMobile" class="text-xs opacity-75"></div>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="w-full bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition backdrop-blur-sm font-medium text-left">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Employee Dashboard -->
+    <div id="employeeDashboard" class="container mx-auto px-4 py-8 hidden">
+        <h2 class="text-3xl font-bold text-[#647FBC] mb-6">Employee Dashboard</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <a href="profile.html" class="dashboard-card bg-gradient-to-br from-[#647FBC] to-[#91ADC8] text-white">
+                <div class="text-4xl mb-3">👤</div>
+                <h3 class="text-xl font-semibold">Profile</h3>
+                <p class="text-sm opacity-90">View & Edit Profile</p>
+            </a>
+            
+            <a href="attendance.html" class="dashboard-card bg-gradient-to-br from-[#91ADC8] to-[#AED6CF] text-white">
+                <div class="text-4xl mb-3">📅</div>
+                <h3 class="text-xl font-semibold">Attendance</h3>
+                <p class="text-sm opacity-90">Check In/Out & View</p>
+            </a>
+            
+            <a href="leave.html" class="dashboard-card bg-gradient-to-br from-[#AED6CF] to-[#FAFDD6] text-[#647FBC]">
+                <div class="text-4xl mb-3">🏖️</div>
+                <h3 class="text-xl font-semibold">Leave Requests</h3>
+                <p class="text-sm opacity-90">Apply & Track Leave</p>
+            </a>
+            
+            <a href="payroll.html" class="dashboard-card bg-gradient-to-br from-[#647FBC] to-[#AED6CF] text-white">
+                <div class="text-4xl mb-3">💰</div>
+                <h3 class="text-xl font-semibold">Payroll</h3>
+                <p class="text-sm opacity-90">View Salary Details</p>
+            </a>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+            <h3 class="text-xl font-semibold text-[#647FBC] mb-4">Recent Activity</h3>
+            <div id="recentActivity" class="space-y-3">
+                <p class="text-gray-500">No recent activity</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="container mx-auto px-4 py-8 hidden">
+        <h2 class="text-3xl font-bold text-[#647FBC] mb-6">Admin / HR Dashboard</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <a href="employees.html" class="dashboard-card bg-gradient-to-br from-[#647FBC] to-[#91ADC8] text-white">
+                <div class="text-4xl mb-3">👥</div>
+                <h3 class="text-xl font-semibold">Employees</h3>
+                <p class="text-sm opacity-90">Manage Employees</p>
+            </a>
+            
+            <a href="attendance-admin.html" class="dashboard-card bg-gradient-to-br from-[#91ADC8] to-[#AED6CF] text-white">
+                <div class="text-4xl mb-3">📊</div>
+                <h3 class="text-xl font-semibold">Attendance</h3>
+                <p class="text-sm opacity-90">View All Records</p>
+            </a>
+            
+            <a href="leave-admin.html" class="dashboard-card bg-gradient-to-br from-[#AED6CF] to-[#FAFDD6] text-[#647FBC]">
+                <div class="text-4xl mb-3">✅</div>
+                <h3 class="text-xl font-semibold">Leave Approvals</h3>
+                <p class="text-sm opacity-90">Approve/Reject</p>
+            </a>
+            
+            <a href="payroll-admin.html" class="dashboard-card bg-gradient-to-br from-[#647FBC] to-[#AED6CF] text-white">
+                <div class="text-4xl mb-3">💼</div>
+                <h3 class="text-xl font-semibold">Payroll</h3>
+                <p class="text-sm opacity-90">Manage Salaries</p>
+            </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">Total Employees</h3>
+                <p class="text-3xl font-bold text-[#647FBC]" id="totalEmployees">0</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">Pending Leaves</h3>
+                <p class="text-3xl font-bold text-[#91ADC8]" id="pendingLeaves">0</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">Present Today</h3>
+                <p class="text-3xl font-bold text-[#AED6CF]" id="presentToday">0</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            menu.classList.toggle('active');
+            btn.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (menu && btn && !menu.contains(event.target) && !btn.contains(event.target)) {
+                menu.classList.remove('active');
+                btn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Set user avatar and mobile menu content
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const userName = document.getElementById('userName')?.textContent || '';
+                const userRole = document.getElementById('userRole')?.textContent || '';
+                const avatarInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'U';
+                
+                const avatarElements = document.querySelectorAll('#userAvatar, #userAvatarMobile');
+                avatarElements.forEach(el => {
+                    if (el) el.textContent = avatarInitials;
+                });
+                
+                if (userName) {
+                    const userNameMobile = document.getElementById('userNameMobile');
+                    if (userNameMobile) userNameMobile.textContent = userName;
+                }
+                
+                if (userRole) {
+                    const userRoleMobile = document.getElementById('userRoleMobile');
+                    if (userRoleMobile) userRoleMobile.textContent = userRole;
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+/* Custom styles for Dayflow HRMS */
+
+/* Color palette variables */
+:root {
+    --primary: #647FBC;
+    --secondary: #91ADC8;
+    --accent: #AED6CF;
+    --background: #FAFDD6;
+}
+
+/* Smooth transitions */
+* {
+    transition: all 0.2s ease;
+}
+
+/* Dashboard cards */
+.dashboard-card {
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: block;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Filter buttons */
+.filter-btn {
+    background-color: #AED6CF;
+    color: #647FBC;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #91ADC8;
+    color: white;
+}
+
+.filter-btn.active {
+    background-color: #647FBC;
+    color: white;
+}
+
+/* Table styles */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    font-weight: 600;
+    text-align: left;
+}
+
+td, th {
+    padding: 0.75rem 1rem;
+}
+
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .dashboard-card {
+        padding: 1.5rem;
+    }
+    
+    table {
+        font-size: 0.875rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+    
+    /* Mobile navbar adjustments */
+    .nav-content {
+        flex-wrap: wrap;
+    }
+    
+    .nav-logo-section {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .nav-user-section {
+        width: 100%;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Mobile button adjustments */
+    button, .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    /* Mobile table scroll */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Mobile card padding */
+    .bg-white.rounded-xl {
+        padding: 1rem !important;
+    }
+    
+    /* Mobile headings */
+    h2.text-3xl {
+        font-size: 1.5rem;
+    }
+    
+    h3.text-xl {
+        font-size: 1.125rem;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Extra small devices */
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .flex-row {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+    
+    .text-4xl {
+        font-size: 2rem;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #91ADC8;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #647FBC;
+}
+
+/* Form inputs focus states */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #647FBC;
+    box-shadow: 0 0 0 3px rgba(100, 127, 188, 0.1);
+}
+
+/* Button hover effects */
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal backdrop */
+#employeeModal {
+    backdrop-filter: blur(4px);
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Print styles */
+@media print {
+    nav, button, .no-print {
+        display: none !important;
+    }
+}
+
+/* Mobile Navigation Styles */
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.mobile-menu.active {
+    max-height: 500px;
+    transition: max-height 0.5s ease-in;
+}
+
+/* Hamburger Menu Icon */
+.hamburger {
+    width: 30px;
+    height: 24px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Navbar gradient background */
+.nav-gradient {
+    background: linear-gradient(135deg, #647FBC 0%, #5569a3 50%, #647FBC 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Navbar user avatar */
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #91ADC8, #AED6CF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth navbar transitions */
+.nav-link {
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
